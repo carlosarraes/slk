@@ -1,7 +1,6 @@
 # slk
 
-Read-only Slack CLI for agents, written in Rust and based on [slackcli](https://github.com/shaharia-lab/slackcli).
-It can list, read and search. It has no command that posts, edits, reacts or marks messages as read, and the HTTP client refuses any Slack method that isn't on a read-only allowlist.
+Read-only Slack CLI for agents, written in Rust. It can list, read and search; it has no command that posts, edits or reacts, and the HTTP client refuses any Slack method that isn't on a read-only allowlist.
 
 ## Install
 
@@ -9,20 +8,14 @@ It can list, read and search. It has no command that posts, edits, reacts or mar
 curl -sSf https://raw.githubusercontent.com/carlosarraes/slk/main/install.sh | sh
 ```
 
-The installer checks the binary against the release's `SHA256SUMS`. To build from source instead, run `just build` (installs to `~/.local/bin/slk`).
-
 ## Auth
 
 ```sh
-SLK_LOGIN_TOKEN=xoxp-... slk auth login      # user token (search works) or xoxb- bot token
+SLK_LOGIN_TOKEN=xoxp-... slk auth login      # user token (search works) or xoxb bot token
 slk auth parse-curl --login < request.curl   # browser session: DevTools → Network → any /api/ call → Copy as cURL
-SLK_XOXC=... SLK_XOXD=... slk auth login-browser --workspace-url https://acme.slack.com
-SLK_TOKEN=xoxp-... slk conversations list    # ephemeral, nothing stored
 ```
 
-Credentials are stored in `~/.config/slk/workspaces.json` (mode 0600). `slk auth list` and `slk auth set-default` manage several workspaces.
-
-`slk auth list --check` makes one `auth.test` call per stored workspace and reports each as `ok`, `expired`, `revoked`, `invalid` or `network` (JSON adds `valid`, `status` and `error` to every row; text shows `✓` or `✗ <status>: <reason>`). All rows are printed even when some fail and the command always exits 0, so read `valid`/`status` per row rather than the exit code. Tokens are never printed. Plain `slk auth list` stays offline.
+Credentials are stored in `~/.config/slk/workspaces.json` (mode 0600). `slk auth list` and `slk auth set-default` manage several workspaces. For one-off use, `SLK_TOKEN=xoxp-... slk ...` stores nothing.
 
 ## Use
 
@@ -34,4 +27,4 @@ slk conversations unread --messages
 slk users info ana@acme.com
 ```
 
-Output is JSON when stdout isn't a terminal. Use `--fields ts,author,text` to cut tokens. `slk llm` prints the full agent guide, and `just install-skill` installs it as a Claude Code skill.
+Output is JSON when stdout isn't a terminal; `--fields ts,author,text` cuts it down. `slk llm` prints the agent guide.
